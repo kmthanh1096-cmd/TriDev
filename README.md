@@ -1,3 +1,36 @@
+# TriDev 2.0
+
+Bộ quy tắc lập trình tiếng Việt cho Codex, Claude Code và Antigravity. Phát triển từ [multica-ai/andrej-karpathy-skills](https://github.com/multica-ai/andrej-karpathy-skills). Đây là hướng dẫn cho trợ lý lập trình. Các quy tắc không tự chạy test hay chặn thao tác như CI.
+
+## Cài cho một dự án trên Windows
+
+Mở PowerShell tại nơi muốn tải TriDev. Thay đường dẫn ví dụ bằng thư mục dự án đã tồn tại.
+
+```powershell
+git clone https://github.com/kmthanh1096-cmd/TriDev.git
+Set-Location TriDev
+.\install.ps1 -Project "D:\Code\My App" -WhatIf
+.\install.ps1 -Project "D:\Code\My App"
+```
+
+- Lệnh có -WhatIf chỉ xem trước. Bộ cài sao chép nội dung [AGENTS.md](AGENTS.md) thành AGENTS.md cho Codex và Antigravity, CLAUDE.md cho Claude Code. Không cần cài plugin gốc.
+- Nếu tệp đã tồn tại, chương trình bỏ qua tệp đó. So sánh và ghép thủ công các quy tắc cần dùng, giữ hướng dẫn riêng của dự án. Nếu PowerShell chặn script, có thể sao chép thủ công theo cách trên.
+- Mở phiên mới tại thư mục dự án. Hỏi “Hãy tóm tắt quy tắc TriDev đang áp dụng và nêu nguồn đã đọc”. Nếu công cụ chưa nhận, yêu cầu đọc trực tiếp AGENTS.md.
+- Chỉnh AGENTS.md trong fork để cá nhân hóa. Bản đã cài là bản sao tĩnh. Khi cập nhật, xem diff và ghép thay đổi vào cả hai tệp. Khi gỡ, chỉ xóa tệp do lần cài tạo nếu chưa có sửa đổi khác.
+- Fork công khai. Giữ thông tin dự án nội bộ và dữ liệu thật ở máy của bạn.
+
+## Câu lệnh mẫu
+
+- “Audit luồng gửi biểu mẫu. Chưa sửa code. Xếp lỗi theo tác động và chỉ rõ cách tái hiện.”
+- “Sửa lỗi tạo hai bản ghi khi thử lại sau timeout. Viết test hồi quy và báo kết quả.”
+- “Đọc kế hoạch hiện tại, đối chiếu mã nguồn và tiếp tục mục chưa hoàn thành đầu tiên.”
+
+## Tài liệu gốc
+
+Phần tiếng Anh dưới đây mô tả bản upstream. Các lệnh cài plugin bên dưới trỏ tới bản gốc. Dùng hướng dẫn PowerShell ở trên để cài bản TriDev.
+
+---
+
 # Karpathy-Inspired Claude Code Guidelines
 
 > Check out my new project [Multica](https://github.com/multica-ai/multica) — an open-source platform for running and managing coding agents with reusable skills.
