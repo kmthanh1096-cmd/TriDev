@@ -19,6 +19,17 @@ Set-Location TriDev
 - Chỉnh AGENTS.md trong fork để cá nhân hóa. Bản đã cài là bản sao tĩnh. Khi cập nhật, xem diff và ghép thay đổi vào cả hai tệp. Khi gỡ, chỉ xóa tệp do lần cài tạo nếu chưa có sửa đổi khác.
 - Fork công khai. Giữ thông tin dự án nội bộ và dữ liệu thật ở máy của bạn.
 
+### Kiểm tra bản đã cài, không ghi tệp
+
+```powershell
+.\install.ps1 -Project "D:\Code\My App" -Check
+```
+
+- `MATCH`: nội dung giống mẫu trong bản TriDev đang chạy, bỏ qua BOM và kiểu xuống dòng.
+- `DIFFERENT`: khác mẫu. Có thể là bản cũ **hoặc** tệp đã tùy chỉnh; hãy xem diff trước khi ghép.
+- `MISSING`, `NOT_A_FILE`, `UNREADABLE`: chưa có tệp, đường dẫn là thư mục hoặc không đọc được.
+- `-Check` không cài và không cập nhật tệp. Khác với `-WhatIf` (xem trước thao tác cài), chế độ này đối chiếu nội dung hiện tại. Cảnh báo về tệp quy tắc khác ở gốc dự án chỉ là gợi ý; kết quả không xác nhận IDE đang nạp tệp nào.
+
 ## Câu lệnh mẫu
 
 - “Audit luồng gửi biểu mẫu. Chưa sửa code. Xếp lỗi theo tác động và chỉ rõ cách tái hiện.”
